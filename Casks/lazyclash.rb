@@ -2,22 +2,26 @@
 cask "lazyclash" do
   depends_on :linux
 
-  version "0.1.0"
+  preflight do
+    system_command "/bin/sh", args: [staged_path/"install.sh", "--check-homebrew", HOMEBREW_PREFIX.to_s, ENV.fetch("HOMEBREW_PATH", ENV.fetch("PATH"))]
+  end
+
+  version "0.2.0"
 
   on_linux do
     on_arm do
-      sha256 "a9ddb155520d96c6b7949bf2087648fcd079a5fbb51eceff0dbf0bd83ae8901c"
-      url "https://github.com/nelvko/lazyclash/releases/download/v#{version}/lazyclash_v#{version}_linux_arm64.tar.gz"
+      sha256 "2c275f6a7b134c6d16d36930d903b86811d6a047ad27132e0afe7c16b3c95f0b"
+      url "https://github.com/lazyclash/lazyclash/releases/download/v#{version}/lazyclash_v#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "6344b267a9f42c68f46ad200555cdee468fd2490ea2f7d9fff649edaced71b22"
-      url "https://github.com/nelvko/lazyclash/releases/download/v#{version}/lazyclash_v#{version}_linux_amd64.tar.gz"
+      sha256 "f5a4f096c5b3c54f413af743b4471d98d32166e12c868467a74d9a3d5db65ef8"
+      url "https://github.com/lazyclash/lazyclash/releases/download/v#{version}/lazyclash_v#{version}_linux_amd64.tar.gz"
     end
   end
 
   name "lazyclash"
   desc "Terminal client for Mihomo on Linux"
-  homepage "https://github.com/nelvko/lazyclash"
+  homepage "https://github.com/lazyclash/lazyclash"
 
   livecheck do
     skip "Auto-generated on release."
